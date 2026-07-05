@@ -7,6 +7,7 @@ Proyecto base para el trabajo práctico grupal de Calidad de Software.
 - Juan José Aráuz
 - Jonathan Miño
 - Lenin Cando
+- Sebastian Cruz
 
 ## Proyecto asignado
 
