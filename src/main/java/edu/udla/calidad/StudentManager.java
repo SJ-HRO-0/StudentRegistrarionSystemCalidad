@@ -4,19 +4,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class StudentManager {
-    private List students = new ArrayList<>();
-    private List grades = new ArrayList<>();
+    private List<Student> students = new ArrayList<>();
 
-    public void addStudent(String s, double g) {
-        students.add(s);
-        grades.add(g);
+    public void addStudent(String name, double grade) {
+        Student student = new Student(name, grade);
+        students.add(student);
         System.out.println("Student added.");
     }
 
     public void listStudents() {
-        for (int i = 0; i < students.size(); i++) {
-            System.out.println("Student: " + students.get(i) + ", Grade: " + grades.get(i));
+        for (Student student : students) {
+            System.out.println("Student: " + student.getName() + ", Grade: " + student.getGrade());
         }
+    }
+
+    public int getStudentCount() {
+        return students.size();
     }
 
     public static void main(String[] args) {
