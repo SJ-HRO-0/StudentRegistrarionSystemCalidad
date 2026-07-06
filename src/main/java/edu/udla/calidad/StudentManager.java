@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class StudentManager {
-    private List<Student> students = new ArrayList<>();
+    private final List<Student> students = new ArrayList<>();
 
     public void addStudent(String name, double grade) {
         Student student = new Student(name, grade);
@@ -16,26 +16,33 @@ public class StudentManager {
         return new ArrayList<>(students);
     }
 
-    public Optional<Student> getStudentByName(String name) {
-        if (name == null || name.trim().isEmpty()) {
+    public Optional<Student> getStudentByName(String studentName) {
+        if (isInvalidName(studentName)) {
             return Optional.empty();
         }
+
+        String normalizedName = studentName.trim();
+
         return students.stream()
-                .filter(s -> s.getName().equalsIgnoreCase(name))
+                .filter(student -> student.getName().equalsIgnoreCase(normalizedName))
                 .findFirst();
     }
 
-    public boolean removeStudent(String name) {
-        if (name == null || name.trim().isEmpty()) {
+    public boolean removeStudent(String studentName) {
+        if (isInvalidName(studentName)) {
             return false;
         }
-        return students.removeIf(s -> s.getName().equalsIgnoreCase(name));
+
+        String normalizedName = studentName.trim();
+
+        return students.removeIf(student -> student.getName().equalsIgnoreCase(normalizedName));
     }
 
     public double calculateAverageGrade() {
         if (students.isEmpty()) {
             return 0.0;
         }
+
         return students.stream()
                 .mapToDouble(Student::getGrade)
                 .average()
@@ -46,12 +53,7 @@ public class StudentManager {
         return students.size();
     }
 
-    public static void main(String[] args) {
-        StudentManager sm = new StudentManager();
-        sm.addStudent("John Doe", 85.5);
-        List<Student> allStudents = sm.listStudents();
-        for (Student student : allStudents) {
-            System.out.println("Student: " + student.getName() + ", Grade: " + student.getGrade());
-        }
+    private boolean isInvalidName(String studentName) {
+        return studentName == null || studentName.trim().isEmpty();
     }
 }
