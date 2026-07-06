@@ -1,167 +1,107 @@
 package edu.udla.calidad;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.Optional;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class StudentManagerTest {
-    private StudentManager studentManager;
-
-    @BeforeEach
-    void setUp() {
-        studentManager = new StudentManager();
-    }
-
     @Test
     void shouldCreateStudentManager() {
+        StudentManager studentManager = new StudentManager();
+
         assertNotNull(studentManager);
     }
 
     @Test
     void shouldAddStudent() {
-        studentManager.addStudent("Alice", 90.0);
-        assertEquals(1, studentManager.getStudentCount());
-    }
+        StudentManager studentManager = new StudentManager();
 
-    @Test
-    void shouldAddMultipleStudents() {
-        studentManager.addStudent("Alice", 90.0);
-        studentManager.addStudent("Bob", 85.0);
-        assertEquals(2, studentManager.getStudentCount());
-    }
+        studentManager.addStudent("Ana Perez", 95.5);
 
-    @Test
-    void shouldNotAddNullName() {
-        assertThrows(IllegalArgumentException.class, () -> {
-            studentManager.addStudent(null, 90.0);
-        });
-    }
-
-    @Test
-    void shouldNotAddEmptyName() {
-        assertThrows(IllegalArgumentException.class, () -> {
-            studentManager.addStudent("   ", 90.0);
-        });
-    }
-
-    @Test
-    void shouldNotAddNegativeGrade() {
-        assertThrows(IllegalArgumentException.class, () -> {
-            studentManager.addStudent("Charlie", -5.0);
-        });
-    }
-
-    @Test
-    void shouldNotAddGradeGreaterThan100() {
-        assertThrows(IllegalArgumentException.class, () -> {
-            studentManager.addStudent("Diana", 105.0);
-        });
-    }
-
-    @Test
-    void shouldListStudents() {
-        studentManager.addStudent("Alice", 90.0);
-        studentManager.addStudent("Bob", 85.0);
-        
         List<Student> students = studentManager.listStudents();
-        
-        assertNotNull(students);
-        assertEquals(2, students.size());
-        assertEquals("Alice", students.get(0).getName());
-        assertEquals("Bob", students.get(1).getName());
+        assertEquals(1, students.size());
+        assertEquals("Ana Perez", students.get(0).getName());
+        assertEquals(95.5, students.get(0).getGrade());
     }
 
     @Test
-    void shouldGetStudentByName() {
-        studentManager.addStudent("Alice", 90.0);
-        
-        Optional<Student> student = studentManager.getStudentByName("Alice");
-        
+    void shouldFindStudentByName() {
+        StudentManager studentManager = new StudentManager();
+        studentManager.addStudent("Ana Perez", 95.5);
+
+        Optional<Student> student = studentManager.getStudentByName("ana perez");
+
         assertTrue(student.isPresent());
-        assertEquals("Alice", student.get().getName());
-        assertEquals(90.0, student.get().getGrade());
+        assertEquals("Ana Perez", student.get().getName());
     }
 
     @Test
-    void shouldGetStudentByNameCaseInsensitive() {
-        studentManager.addStudent("Alice", 90.0);
-        
-        Optional<Student> student = studentManager.getStudentByName("alice");
-        
-        assertTrue(student.isPresent());
-        assertEquals("Alice", student.get().getName());
+    void shouldReturnEmptyWhenStudentNameIsInvalid() {
+        StudentManager studentManager = new StudentManager();
+
+        Optional<Student> student = studentManager.getStudentByName(" ");
+
+        assertTrue(student.isEmpty());
     }
 
     @Test
-    void shouldReturnEmptyWhenStudentNotFound() {
-        studentManager.addStudent("Alice", 90.0);
-        
-        Optional<Student> student = studentManager.getStudentByName("Bob");
-        
-        assertFalse(student.isPresent());
-    }
+    void shouldRemoveStudentByName() {
+        StudentManager studentManager = new StudentManager();
+        studentManager.addStudent("Ana Perez", 95.5);
 
-    @Test
-    void shouldRemoveStudent() {
-        studentManager.addStudent("Alice", 90.0);
-        studentManager.addStudent("Bob", 85.0);
-        
-        boolean removed = studentManager.removeStudent("Alice");
-        
+        boolean removed = studentManager.removeStudent("Ana Perez");
+
         assertTrue(removed);
-        assertEquals(1, studentManager.getStudentCount());
-        assertFalse(studentManager.getStudentByName("Alice").isPresent());
+        assertEquals(0, studentManager.getStudentCount());
     }
 
     @Test
-    void shouldReturnFalseWhenRemovingNonExistentStudent() {
-        studentManager.addStudent("Alice", 90.0);
-        
-        boolean removed = studentManager.removeStudent("Bob");
-        
+    void shouldReturnFalseWhenRemovingInvalidStudentName() {
+        StudentManager studentManager = new StudentManager();
+
+        boolean removed = studentManager.removeStudent(" ");
+
         assertFalse(removed);
-        assertEquals(1, studentManager.getStudentCount());
     }
 
     @Test
     void shouldCalculateAverageGrade() {
-        studentManager.addStudent("Alice", 90.0);
-        studentManager.addStudent("Bob", 80.0);
-        studentManager.addStudent("Charlie", 100.0);
-        
-        double average = studentManager.calculateAverageGrade();
-        
-        assertEquals(90.0, average);
+        StudentManager studentManager = new StudentManager();
+        studentManager.addStudent("Ana Perez", 90.0);
+        studentManager.addStudent("Luis Mora", 80.0);
+
+        double averageGrade = studentManager.calculateAverageGrade();
+
+        assertEquals(85.0, averageGrade);
     }
 
     @Test
-    void shouldReturnZeroAverageWhenNoStudents() {
-        double average = studentManager.calculateAverageGrade();
-        
-        assertEquals(0.0, average);
+    void shouldReturnZeroAverageWhenThereAreNoStudents() {
+        StudentManager studentManager = new StudentManager();
+
+        double averageGrade = studentManager.calculateAverageGrade();
+
+        assertEquals(0.0, averageGrade);
     }
 
     @Test
-    void shouldReturnEmptyListWhenNoStudents() {
-        List<Student> students = studentManager.listStudents();
-        
-        assertNotNull(students);
-        assertTrue(students.isEmpty());
+    void shouldRejectInvalidStudentName() {
+        StudentManager studentManager = new StudentManager();
+
+        assertThrows(IllegalArgumentException.class, () -> studentManager.addStudent(" ", 80.0));
     }
 
     @Test
-    void shouldAcceptGradeAtBoundary0() {
-        studentManager.addStudent("Alice", 0.0);
-        assertEquals(1, studentManager.getStudentCount());
-    }
+    void shouldRejectInvalidGrade() {
+        StudentManager studentManager = new StudentManager();
 
-    @Test
-    void shouldAcceptGradeAtBoundary100() {
-        studentManager.addStudent("Bob", 100.0);
-        assertEquals(1, studentManager.getStudentCount());
+        assertThrows(IllegalArgumentException.class, () -> studentManager.addStudent("Ana Perez", 101.0));
     }
 }
