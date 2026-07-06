@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 https://pmd.github.io/schema/report_2_0_0.xsd" version="7.3.0" timestamp="2026-07-05T18:17:46.614">
+<file name="D:\Trabajos\Trabajos Java\StudentRegistrarionSystemCalidad\src\main\java\edu\udla\calidad\StudentManager.java">
+<violation beginline="13" endline="13" begincolumn="9" endcolumn="15" rule="SystemPrintln" ruleset="Best Practices" package="edu.udla.calidad" class="StudentManager" method="addStudent" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_bestpractices.html#systemprintln" priority="2">
+Usage of System.out/err
+</violation>
+<violation beginline="18" endline="18" begincolumn="13" endcolumn="19" rule="SystemPrintln" ruleset="Best Practices" package="edu.udla.calidad" class="StudentManager" method="listStudents" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_bestpractices.html#systemprintln" priority="2">
+Usage of System.out/err
+</violation>
+</file>
+<configerror rule="LoosePackageCoupling" msg="No packages or classes specified"/>
+</pmd>

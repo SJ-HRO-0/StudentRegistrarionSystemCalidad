@@ -158,4 +158,71 @@ docs/evidencias/jonathan/despues-parcial/
 
 ---
 
-*Documento generado el 2026-07-05. Actualizado tras la primera iteración de refactorización.*
+## Refactorización Completa — DESPUÉS (final - Sebastian Cruz)
+
+### Cambios realizados por el compañero
+
+1. **Clase `Student` con validaciones** — `name` no null/empty, `grade` entre 0-100.
+2. **Eliminación parcial de `System.out.println`** — solo queda 1 en `main`.
+3. **Métodos adicionales**:
+   - `getStudentByName(String name)` — búsqueda case-insensitive.
+   - `removeStudent(String name)` — eliminar por nombre.
+   - `calculateAverageGrade()` — promedio de calificaciones.
+   - `listStudents()` retorna `List<Student>` en vez de imprimir.
+4. **18 tests exhaustivos** cubriendo todos los casos (válidos, inválidos, bordes).
+
+### Resultados — Comparativa final: ANTES → Parcial → Completo
+
+#### JaCoCo — Cobertura de código
+
+| Métrica       | ANTES    | Parcial  | Completo | Mejora total |
+|---------------|----------|----------|----------|--------------|
+| Instrucciones | **21%**  | **49%**  | **75%**  | +54% 🟢      |
+| Ramas         | **0%**   | **0%**   | **70%**  | +70% 🟢      |
+| Líneas        | **21%**  | **52%**  | **74%**  | +53% 🟢      |
+| Métodos       | **25%**  | **50%**  | **86%**  | +61% 🟢      |
+
+#### Checkstyle
+
+| ANTES | Parcial | Completo | Cambio |
+|-------|---------|----------|--------|
+| 0 violaciones | 0 violaciones | 0 violaciones | Sin cambio ✅ |
+
+#### PMD
+
+| ANTES | Parcial | Completo | Cambio |
+|-------|---------|----------|--------|
+| 2 SystemPrintln | 2 SystemPrintln | **1 SystemPrintln** | Reducción de 2 a 1 🟢 |
+
+### Problemas resueltos — Estado final
+
+| # | Problema inicial | Estado final |
+|---|-----------------|--------------|
+| 1 | Listas paralelas sin tipo genérico | ✅ Resuelto |
+| 2 | Baja cohesión | ✅ Resuelto (StudentManager + Student separados) |
+| 3 | Sin modelo de dominio | ✅ Resuelto (clase `Student` con validaciones) |
+| 4 | Sin validaciones | ✅ Resuelto (name no null/empty, grade 0-100) |
+| 5 | Cobertura de pruebas insuficiente | ✅ Resuelto (18 tests, 86% métodos) |
+| 6 | PMD: SystemPrintln | 🟡 Casi resuelto (solo 1 en `main`) |
+| 7 | Nombres poco descriptivos | ✅ Resuelto |
+
+### Interpretación final
+
+- La **cobertura subió de 21% a 75%** gracias a los 18 tests que cubren casos válidos, inválidos y bordes.
+- Las **ramas pasaron de 0% a 70%** porque las validaciones agregaron condicionales (`if/else`) que ahora están probados.
+- **PMD se redujo de 2 a 1** porque Sebastian eliminó los `System.out.println` de `addStudent` y `listStudents`, dejando solo el del `main`.
+- **Checkstyle se mantiene en 0** porque el código siempre respetó las reglas de estilo.
+
+### Reportes generados
+
+```
+docs/evidencias/jonathan/despues-completo/
+├── jacoco/
+├── surefire-reports/
+├── pmd.xml
+└── checkstyle-result.xml
+```
+
+---
+
+*Documento generado el 2026-07-05. Actualizado con la comparativa final ANTES → Parcial → Completo.*
