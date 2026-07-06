@@ -8,6 +8,13 @@ public class StudentManager {
     private List<Student> students = new ArrayList<>();
 
     public void addStudent(String name, double grade) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre no puede ser nulo o vacío.");
+        }
+        if (grade < 0 || grade > 100) {
+            throw new IllegalArgumentException("La calificación debe estar entre 0 y 100.");
+        }
+
         Student student = new Student(name, grade);
         students.add(student);
     }
